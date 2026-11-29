@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d16">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MotorGuard">
+<title>MotorGuard | Industrial Intelligence</title>
+<style>
+:root{--bg:#080d16;--panel:#0f1624;--p2:#141d2e;--line:#1e2a40;--text:#e6ecf5;--mute:#7f8ca3;--accent:#2f81f7;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:22px}
+.lg{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2f81f7,#1b4fb5);display:grid;place-items:center;font-weight:800}
+.brand b{display:block;letter-spacing:.08em;font-size:14px}.brand small{color:var(--mute);font-size:9.5px;letter-spacing:.14em}
+.sec{font-size:10.5px;letter-spacing:.14em;color:var(--mute);margin:14px 8px 6px}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--mute);cursor:pointer;font-weight:600;margin-bottom:2px;user-select:none}
+nav a i{font-style:normal;width:18px;text-align:center}
+nav a:hover{background:var(--p2);color:var(--text)}
+nav a.on{background:rgba(47,129,247,.15);color:#7db4ff}
+nav a em{margin-left:auto;font-style:normal;background:var(--bad);color:#fff;border-radius:99px;font-size:10.5px;padding:1px 7px;display:none}
+.side-foot{margin-top:auto;font-size:11.5px;color:var(--mute);padding:10px 8px;border-top:1px solid var(--line)}
+.side-foot .d{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px}
+main{padding:20px 26px;min-width:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.top h1{margin:0;font-size:24px;letter-spacing:-.02em;margin-right:auto}
+.badge{padding:5px 11px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.08em;border:1px solid var(--line);background:var(--p2);color:var(--mute)}
+.badge.live{color:var(--ok);border-color:#1c5a35;background:#0d2418}
+.btn{border:1px solid transparent;border-radius:10px;padding:9px 15px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:#fff;letter-spacing:.03em}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.g{background:var(--p2);border-color:var(--line);color:var(--text)}.btn.r{background:var(--bad)}.btn.s{background:var(--ok)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--p2);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:12px;color:#7db4ff}
+.pg{display:none}.pg.on{display:block}
+h2{margin:0 0 2px;font-size:19px}.sub{color:var(--mute);margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.lbl{font-size:10.5px;letter-spacing:.14em;color:var(--mute);font-weight:700}
+h3{margin:2px 0 12px;font-size:16px}
+.eq{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.eq h2{margin:2px 0}.eq .st{margin-left:auto}
+.st{padding:5px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.1em;background:var(--p2);color:var(--mute)}
+.st.ok{background:#0d2418;color:var(--ok)}.st.warn{background:#2a2010;color:var(--warn)}.st.bad{background:#2c1416;color:var(--bad);animation:bl .8s infinite alternate}
+@keyframes bl{to{opacity:.5}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.p{background:var(--p2);border:1px solid var(--line);border-radius:14px;padding:13px}
+.p .lbl{display:flex;justify-content:space-between}
+.p .v{font-size:26px;font-weight:700;margin:6px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.p .v span{font-size:12px;color:var(--mute);font-weight:500;margin-left:3px}
+.p small{color:var(--mute);font-size:11.5px}
+.p.warn .v{color:var(--warn)}.p.bad .v{color:var(--bad)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:14px}
+.big{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;margin:6px 0}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);color:var(--mute)}.row b{color:var(--text)}
+.ring{display:flex;align-items:center;gap:16px}.ring svg{flex:none}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.ev{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}.ev .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--p2);font-size:12px;flex:none}
+.ev.ok .ic{color:var(--ok)}.ev.warn .ic{color:var(--warn)}.ev.bad .ic{color:var(--bad)}.ev.info .ic{color:#7db4ff}
+.ev small{display:block;color:var(--mute)}
+canvas{width:100%;height:190px;display:block}
+.mrow{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--p2);margin-bottom:10px}
+.mrow .ic{font-size:22px}.mrow .st{margin-left:auto}
+input{background:var(--p2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:8px 10px;font:inherit;width:90px}
+input.w{width:auto;flex:1;min-width:120px}
+.frm{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mi{cursor:pointer}
+.foot{text-align:center;color:var(--mute);font-size:11px;letter-spacing:.1em;margin:22px 0 4px}
+@media(max-width:820px){
+ .app{grid-template-columns:1fr}
+ aside{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20;border-right:0;border-top:1px solid var(--line)}
+ .brand,.sec,.side-foot,.st-set{display:none}
+ nav{display:flex;overflow-x:auto;width:100%;gap:2px}
+ nav a{flex-direction:column;gap:2px;font-size:10px;padding:6px 10px;white-space:nowrap;margin:0}
+ nav a em{position:absolute;margin:-4px 0 0 18px;margin-left:0}
+ main{padding:14px 14px 90px}.top h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><div class="lg">M</div><div><b>MOTORGUARD</b><small>INDUSTRIAL INTELLIGENCE</small></div></div>
+ <div class="sec">WORKSPACE</div>
+ <nav id="nav">
+  <a data-p="dash" class="on"><i>▦</i>Dashboard</a>
+  <a data-p="mgmt"><i>⚙</i>Motors</a>
+  <a data-p="ana"><i>▥</i>Analytics</a>
+  <a data-p="alr"><i>♢</i>Alerts<em id="nb"></em></a>
+  <a data-p="mnt"><i>⌁</i>Maintenance</a>
+  <a data-p="rep"><i>▤</i>Reports</a>
+  <a data-p="set"><i>⚙</i>Settings</a>
+ </nav>
+ <div class="side-foot"><div><span class="d" id="sd"></span><span id="sdt">NO DEVICE CONNECTED</span></div>MotorGuard v1.0</div>
+</aside>
+
+<main>
+ <div class="top"><h1 id="title">Dashboard</h1><span class="badge" id="mode">OFFLINE</span><button class="btn" id="conn">Connect Bluetooth</button><div class="av">MG</div></div>
+
+ <section class="pg on" id="dash">
+  <div class="card eq"><div><div class="lbl">PRIMARY EQUIPMENT</div><h2>Industrial Motor 01</h2><small style="color:var(--mute)">MG-IND-001 | 12V DC Motor | ESP32</small></div><span class="st" id="st1">OFFLINE</span></div>
+  <div class="lbl" style="margin:4px 2px 8px">LIVE PARAMETERS</div>
+  <div class="grid" id="params"></div>
+  <div class="two">
+   <div class="card"><div class="lbl">OPERATING STATISTICS</div><h3>Motor Runtime</h3><div class="big" id="rt">00:00:00</div><div class="row"><span>Motor condition</span><b id="mc">--</b></div><div class="row"><span>Alarm latch</span><b id="lat">Clear</b></div></div>
+   <div class="card"><div class="lbl">SYSTEM DIAGNOSTICS</div><h3>Motor Health</h3>
+    <div class="ring"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="#1e2a40" stroke-width="9"/><circle id="hr" cx="48" cy="48" r="40" fill="none" stroke="#22c55e" stroke-width="9" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="0" transform="rotate(-90 48 48)"/></svg>
+    <div><div class="big" id="hp">--</div><b id="hl">--</b><br><small style="color:var(--mute)">Estimated from live readings.</small></div></div></div>
+   <div class="card"><div class="lbl">EQUIPMENT COMMAND</div><h3>Motor Control</h3><b id="mtx">--</b>
+    <div class="sw"><button class="btn" id="tg" disabled>TURN ON</button><button class="btn g" id="rs" disabled>RESET ALARM</button></div></div>
+  </div>
+  <div class="card"><div class="lbl">EVENT LOG</div><h3>Recent Activity</h3><div id="recent"></div></div>
+ </section>
+
+ <section class="pg" id="mgmt">
+  <h2>Motor Management</h2><p class="sub">Manage equipment registered in the system.</p>
+  <div class="mrow"><span class="ic">⚙</span><div><b>Industrial Motor 01</b><br><small style="color:var(--mute)">MG-IND-001 · 12V DC · ESP32 BLE</small></div><span class="st" id="st2">OFFLINE</span></div>
+  <div class="card"><h3>Equipment Information</h3>
+   <div class="row"><span>Equipment type</span><b>DC Motor 12V</b></div><div class="row"><span>Sensors</span><b>INA219, LM35, TCRT5000, SW420</b></div>
+   <div class="row"><span>Monitoring mode</span><b id="mm">Idle</b></div><div class="row"><span>Connection</span><b id="cn">Not connected</b></div></div>
+ </section>
+
+ <section class="pg" id="ana">
+  <h2>Performance Analytics</h2><p class="sub">Live trends from the current session.</p>
+  <div class="grid"><div class="card"><div class="lbl">AVERAGE TEMPERATURE</div><div class="big" id="at">--</div></div><div class="card"><div class="lbl">AVERAGE RPM</div><div class="big" id="ar">--</div></div><div class="card"><div class="lbl">PEAK CURRENT</div><div class="big" id="pc">--</div></div></div>
+  <div class="two"><div class="card"><div class="lbl">LIVE TELEMETRY</div><h3>Temperature Trend (°C)</h3><canvas id="ch1"></canvas></div><div class="card"><div class="lbl">LIVE TELEMETRY</div><h3>RPM Trend</h3><canvas id="ch2"></canvas></div>
+  <div class="card"><div class="lbl">LIVE TELEMETRY</div><h3>Current Trend (mA)</h3><canvas id="ch3"></canvas></div><div class="card"><div class="lbl">LIVE TELEMETRY</div><h3>Vibration Trend (/s)</h3><canvas id="ch4"></canvas></div></div>
+ </section>
+
+ <section class="pg" id="alr">
+  <h2>Alerts &amp; Notifications</h2><p class="sub">System events and motor warnings.</p>
+  <div class="grid"><div class="card"><div class="lbl">TOTAL EVENTS</div><div class="big" id="te">0</div></div><div class="card"><div class="lbl">ACTIVE WARNINGS</div><div class="big" id="aw">0</div></div></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Notification Centre</h3><button class="btn g" id="clr">Clear log</button></div><div id="evs"></div></div>
+ </section>
+
+ <section class="pg" id="mnt">
+  <h2>Maintenance Centre</h2><p class="sub">Track servicing and inspections.</p>
+  <div class="card"><h3>Maintenance Schedule</h3><div id="ml"></div>
+   <div class="frm"><input class="w" id="mt" placeholder="Task"><input type="date" id="md" style="width:150px"><button class="btn" id="ma">Add</button></div></div>
+ </section>
+
+ <section class="pg" id="rep">
+  <h2>Reports &amp; Exports</h2><p class="sub">Review and export the current session.</p>
+  <div class="card"><h3>Performance Summary</h3>
+   <div class="row"><span>Motor</span><b>Industrial Motor 01</b></div><div class="row"><span>Status</span><b id="rs1">--</b></div><div class="row"><span>Temperature</span><b id="rt1">--</b></div><div class="row"><span>RPM</span><b id="rr1">--</b></div><div class="row"><span>Session runtime</span><b id="rr2">--</b></div><div class="row"><span>Samples recorded</span><b id="rn">0</b></div>
+   <div class="frm"><button class="btn" id="csv">↓ DOWNLOAD CSV</button><button class="btn g" id="cp">COPY CSV</button></div></div>
+ </section>
+
+ <section class="pg" id="set">
+  <h2>System Settings</h2><p class="sub">Alert thresholds. Saved in this browser.</p>
+  <div class="card"><div id="cfg"></div>
+   <div class="frm"><button class="btn g" id="rst">RESET SESSION</button></div></div>
+ </section>
+ <div class="foot">© 2026 MOTORGUARD · INDUSTRIAL INTELLIGENCE PLATFORM</div>
+</main>
+</div>
+
+<script>
+const SERVICE='4fafc201-1fb5-459e-8fcc-c5c9c331914b',TELEM='beb5483e-36e1-4688-b7f5-ea07361b26a8',CTRL='beb5483e-36e1-4688-b7f5-ea07361b26a9';
+const $=id=>document.getElementById(id);
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let cfg=Object.assign({tw:50,td:65,cw:1200,cd:2000,vw:25,vd:60},LS('mg_cfg')||{});
+let maint=LS('mg_maint')||[{t:'General inspection',d:'2026-11-01',done:true},{t:'Routine servicing',d:'2026-12-07',done:false},{t:'Vibration inspection',d:'',done:false}];
+const RE=[[1,'High temperature'],[2,'Overcurrent'],[4,'Excess vibration'],[8,'Motor stalled']];
+const P=[['temp','TEMPERATURE','◉','°C',v=>v.toFixed(1)],['rpm','MOTOR SPEED','↻','RPM',v=>v],['volt','VOLTAGE','ϟ','V',v=>v.toFixed(2)],['cur','CURRENT','∿','A',v=>(v/1000).toFixed(2)],['vib','VIBRATION','≋','/s',v=>v],['pow','POWER','ϟ','W',v=>v.toFixed(1)]];
+$('params').innerHTML=P.map(p=>`<div class="p" id="p_${p[0]}"><div class="lbl"><span>${p[1]}</span><span>${p[2]}</span></div><div class="v"><b id="v_${p[0]}">--</b><span>${p[3]}</span></div><small id="n_${p[0]}">Waiting for data</small></div>`).join('');
+const H={temp:[],rpm:[],cur:[],vib:[]},rows=[];
+let events=[],last=null,conn=false,device,ctrl,userDc=false,runSec=0,lastT=0,demoOn=false,lastSt=-1,audio;
+
+function ev(msg,sub,lvl){events.unshift({msg,sub,lvl,t:new Date().toLocaleTimeString()});if(events.length>200)events.pop();renderEv()}
+function renderEv(){
+ const ic={ok:'✓',warn:'!',bad:'✕',info:'i'};
+ const h=e=>`<div class="ev ${e.lvl}"><div class="ic">${ic[e.lvl]}</div><div><b></b><small></small></div><small style="margin-left:auto;white-space:nowrap">${e.t}</small></div>`;
+ const fill=(el,list)=>{el.innerHTML=list.map(h).join('');[...el.children].forEach((c,i)=>{c.querySelector('b').textContent=list[i].msg;c.querySelector('small').textContent=list[i].sub})};
+ fill($('recent'),events.slice(0,5));fill($('evs'),events);
+ $('te').textContent=events.length;
+}
+function beep(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='square';o.frequency.value=880;g.gain.value=.1;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.25)}catch(e){}}
+
+function flagsOf(s){let w=0,d=0;
+ if(s.temp>=cfg.td)d|=1;else if(s.temp>=cfg.tw)w|=1;
+ if(s.cur>=cfg.cd)d|=2;else if(s.cur>=cfg.cw)w|=2;
+ if(s.vib>=cfg.vd)d|=4;else if(s.vib>=cfg.vw)w|=4;
+ return [w,d]}
+function lvl(k,v){if(k==='temp')return v>=cfg.td?'bad':v>=cfg.tw?'warn':'';if(k==='cur')return v>=cfg.cd?'bad':v>=cfg.cw?'warn':'';if(k==='vib')return v>=cfg.vd?'bad':v>=cfg.vw?'warn':'';return''}
+function health(s){const pr=(v,w,d)=>v<=w?0:Math.min(40,(v-w)/(d-w)*30);let p=pr(s.temp,cfg.tw,cfg.td)+pr(s.cur,cfg.cw,cfg.cd)+pr(s.vib,cfg.vw,cfg.vd)+(s.status===2?30:s.status===1?10:0);return Math.max(0,Math.round(100-p))}
+const hms=t=>[t/3600,t%3600/60,t%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':');
+
+function process(s){
+ const now=Date.now();if(lastT&&s.motorOn)runSec+=(now-lastT)/1000;lastT=now;last=s;
+ s.pow=s.volt*s.cur/1000;
+ P.forEach(p=>{const k=p[0],v=s[k];$('v_'+k).textContent=p[4](v);const l=lvl(k,v);$('p_'+k).className='p '+l;$('n_'+k).textContent=l==='bad'?'Danger level':l==='warn'?'Above normal':k==='pow'?'Calculated V x I':'Normal range'});
+ ['temp','rpm','cur','vib'].forEach(k=>{H[k].push(s[k]);if(H[k].length>150)H[k].shift()});
+ rows.push([new Date().toISOString(),s.rpm,s.temp,s.cur,s.volt,s.vib,s.status]);if(rows.length>5000)rows.shift();
+ const cls=s.status===2?'bad':s.status===1?'warn':'ok',txt=s.status===2?'DANGER':s.status===1?'WARNING':s.motorOn?'RUNNING':'STOPPED';
+ ['st1','st2'].forEach(i=>{$(i).className='st '+(s.motorOn||s.status?cls:'');$(i).textContent='● '+txt});
+ $('mc').textContent=s.motorOn?'Running':'Stopped';$('mtx').textContent=s.motorOn?'Motor is running':'Motor is stopped';
+ $('tg').textContent=s.motorOn?'TURN OFF':'TURN ON';$('tg').className='btn '+(s.motorOn?'r':'s');
+ $('lat').textContent=(s.flags&0x80)?'TRIPPED - reset required':'Clear';
+ const hp=health(s);$('hp').textContent=hp+'%';$('hl').textContent=hp>=90?'Excellent':hp>=70?'Good':hp>=40?'Needs attention':'Critical';
+ $('hr').style.strokeDashoffset=251*(1-hp/100);$('hr').style.stroke=hp>=70?'#22c55e':hp>=40?'#f59e0b':'#ef4444';
+ const why=RE.filter(r=>s.flags&r[0]).map(r=>r[1]).join(', ');
+ $('aw').textContent=s.status?1:0;$('nb').textContent=s.status?1:'';$('nb').style.display=s.status?'inline':'none';
+ if(s.status===2){beep();if(navigator.vibrate)navigator.vibrate([300,150,300])}
+ if(s.status!==lastSt){
+  if(s.status===2){ev('Danger: '+(why||'Motor tripped'),'Motor shut off for protection','bad');if('Notification' in window&&Notification.permission==='granted')new Notification('MotorGuard danger',{body:why})}
+  else if(s.status===1)ev('Warning: '+why,'Readings above normal','warn');
+  else if(lastSt>0)ev('Back to normal','Readings within safe limits','ok');
+  lastSt=s.status}
+ $('rt').textContent=hms(runSec);$('rr2').textContent=hms(runSec);
+ $('rs1').textContent=txt;$('rt1').textContent=s.temp.toFixed(1)+' °C';$('rr1').textContent=s.rpm;$('rn').textContent=rows.length;
+ if($('ana').classList.contains('on'))charts();
+}
+
+function line(id,a,col){
+ const c=$(id);if(!c.clientWidth)return;const r=devicePixelRatio||1;c.width=c.clientWidth*r;c.height=c.clientHeight*r;
+ const x=c.getContext('2d'),W=c.width,Hh=c.height;x.strokeStyle='#1e2a40';x.lineWidth=r;
+ for(let i=0;i<4;i++){const y=Hh*.06+Hh*.88*i/3;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}
+ if(a.length<2)return;const mn=Math.min(...a),mx=Math.max(...a),rg=(mx-mn)||1;
+ const pts=a.map((v,i)=>[i/(a.length-1)*W,Hh*.94-(v-mn)/rg*Hh*.88]);
+ x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.strokeStyle=col;x.lineWidth=2*r;x.lineJoin='round';x.stroke();
+ const g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,col+'44');g.addColorStop(1,col+'00');x.lineTo(W,Hh);x.lineTo(0,Hh);x.fillStyle=g;x.fill();
+ x.fillStyle='#7f8ca3';x.font=(11*r)+'px sans-serif';x.fillText(mx.toFixed(1),4*r,12*r);x.fillText(mn.toFixed(1),4*r,Hh-4*r);
+}
+function charts(){line('ch1',H.temp,'#f59e0b');line('ch2',H.rpm,'#2f81f7');line('ch3',H.cur,'#ef4444');line('ch4',H.vib,'#8b5cf6');
+ const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+ $('at').textContent=av(H.temp).toFixed(1)+' °C';$('ar').textContent=Math.round(av(H.rpm))+' RPM';$('pc').textContent=(H.cur.length?Math.max(...H.cur):0)+' mA'}
+
+/* ---------- navigation ---------- */
+const T={dash:'Dashboard',mgmt:'Motor Management',ana:'Analytics',alr:'Alerts & Notifications',mnt:'Maintenance',rep:'Reports',set:'Settings'};
+$('nav').onclick=e=>{const a=e.target.closest('a');if(!a)return;
+ document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x===a));
+ document.querySelectorAll('.pg').forEach(x=>x.classList.toggle('on',x.id===a.dataset.p));
+ $('title').textContent=T[a.dataset.p];scrollTo(0,0);if(a.dataset.p==='ana')charts()};
+
+/* ---------- mode / demo ---------- */
+function mode(){const live=conn;$('mode').textContent=live?'LIVE · BLUETOOTH':'OFFLINE';$('mode').className='badge'+(live?' live':'');
+ $('sdt').textContent=live?'MOTOR CONNECTED':'NO DEVICE CONNECTED';$('mm').textContent=live?'Live telemetry':'Idle';$('cn').textContent=live?(device.name||'Connected'):'Not connected';
+ $('conn').textContent=live?'Disconnect':'Connect Bluetooth';$('conn').className='btn'+(live?' g':'');
+ ['tg','rs'].forEach(i=>$(i).disabled=!live);
+ if(!live)['st1','st2'].forEach(i=>{$(i).className='st';$(i).textContent='● OFFLINE'})}
+
+/* ---------- Bluetooth ---------- */
+function onData(e){const d=e.target.value;
+ process({rpm:d.getUint16(0,true),temp:d.getInt16(2,true)/10,cur:d.getUint16(4,true),volt:d.getUint16(6,true)/1000,vib:d.getUint16(8,true),status:d.getUint8(10),motorOn:!!d.getUint8(11),flags:d.getUint8(12)})}
+async function link(){const s=await device.gatt.connect(),svc=await s.getPrimaryService(SERVICE),t=await svc.getCharacteristic(TELEM);
+ ctrl=await svc.getCharacteristic(CTRL);t.addEventListener('characteristicvaluechanged',onData);await t.startNotifications();
+ conn=true;lastSt=-1;mode();ev('Bluetooth connected',device.name||'MotorGuard','ok')}
+async function connect(){
+ if(!navigator.bluetooth){alert('Web Bluetooth is not supported here. Use Chrome or Edge on laptop or Android.');return}
+ try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();
+  userDc=false;device=await navigator.bluetooth.requestDevice({filters:[{services:[SERVICE]}]});device.addEventListener('gattserverdisconnected',lost);await link()}
+ catch(e){ev('Connect failed',e.message,'bad')}}
+async function lost(){conn=false;mode();
+ if(userDc){ev('Bluetooth disconnected','','info');return}
+ ev('Connection lost','Reconnecting - motor still protects itself','warn');beep();
+ for(let i=0;i<10&&!userDc;i++){try{await new Promise(r=>setTimeout(r,2000));await link();return}catch(e){}}}
+async function send(v){try{await ctrl.writeValueWithoutResponse(new Uint8Array([v]))}catch(e){ev('Command failed',e.message,'bad')}}
+$('conn').onclick=()=>{if(conn){userDc=true;device.gatt.disconnect()}else connect()};
+$('tg').onclick=()=>{if(!conn)return;const on=last&&last.motorOn;send(on?0:1);ev(on?'Motor turned off':'Motor start requested','Operator command','info')};
+$('rs').onclick=()=>{if(!conn)return;send(2);ev('Alarm reset','Operator command','info')};
+
+/* ---------- alerts / maintenance / reports / settings ---------- */
+$('clr').onclick=()=>{events=[];renderEv()};
+function rm(){$('ml').innerHTML=maint.map((m,i)=>`<div class="ev ${m.done?'ok':'info'} mi" data-i="${i}"><div class="ic">${m.done?'✓':'◷'}</div><div><b></b><small>${m.d||'Date not scheduled'}</small></div><span class="st" style="margin-left:auto;height:fit-content">${m.done?'DONE':'PENDING'}</span></div>`).join('');
+ [...$('ml').children].forEach((c,i)=>c.querySelector('b').textContent=maint[i].t)}
+$('ml').onclick=e=>{const r=e.target.closest('.mi');if(!r)return;const m=maint[+r.dataset.i];m.done=!m.done;LS('mg_maint',maint);rm()};
+$('ma').onclick=()=>{const t=$('mt').value.trim();if(!t)return;maint.push({t,d:$('md').value,done:false});$('mt').value='';LS('mg_maint',maint);rm()};
+const csv=()=>'time,rpm,temp_C,current_mA,voltage_V,vibration_per_s,status\n'+rows.join('\n');
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='motorguard_report.csv';a.click()};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(csv());ev('CSV copied','Paste into Excel or Sheets','ok')}catch(e){ev('Copy failed',e.message,'bad')}};
+const CF=[['tw','Temperature warning (°C)'],['td','Temperature danger (°C)'],['cw','Current warning (mA)'],['cd','Current danger (mA)'],['vw','Vibration warning (/s)'],['vd','Vibration danger (/s)']];
+$('cfg').innerHTML=CF.map(c=>`<div class="sw row"><span>${c[1]}</span><input type="number" data-k="${c[0]}" value="${cfg[c[0]]}"></div>`).join('')+'<small style="color:var(--mute)">App-side levels for colours and the health score. The ESP32 trips using the values in its firmware.</small>';
+$('cfg').onchange=e=>{const k=e.target.dataset.k;if(k){cfg[k]=+e.target.value;LS('mg_cfg',cfg)}};
+$('rst').onclick=()=>{Object.keys(H).forEach(k=>H[k]=[]);rows.length=0;runSec=0;events=[];lastSt=-1;ev('Session reset','Data cleared','info')};
+
+rm();mode();ev('System initialized','MotorGuard started','info');
+ev('Waiting for Bluetooth','Press Connect Bluetooth to link your ESP32','info');
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
